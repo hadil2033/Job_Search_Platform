@@ -1,27 +1,28 @@
-# Travel Agency Management System
+# Job Search Platform
 
 ## Project Overview
 
-The Travel Agency Management System is a software project designed to simplify and organize travel agency operations.
+The Job Search Platform is a software project designed to help users find employment opportunities and connect with potential employers.
 
-The system aims to provide digital solutions for managing customers, travel destinations, tour packages, and booking reservations.
+The platform aims to simplify the job search process by providing an organized environment where users can explore job offers, search for positions, and manage their applications.
 
 ## Project Objectives
 
-- Simplify travel booking management.
-- Organize customer information.
-- Manage travel destinations and packages.
-- Facilitate reservation tracking.
-- Improve travel agency operations through digital solutions.
+- Facilitate access to employment opportunities.
+- Connect job seekers with recruiters.
+- Simplify job searching and filtering.
+- Organize job applications.
+- Improve the recruitment experience.
 
 ## Main Features
 
-- Customer registration and management.
-- Travel destination management.
-- Tour package management.
-- Booking and reservation management.
-- Customer information tracking.
-- Travel service organization.
+- User registration and authentication.
+- Job offer publishing.
+- Job search and filtering.
+- Job category management.
+- Job application management.
+- User profile management.
+- Employer and recruiter information.
 
 ## Technologies Used
 
@@ -30,8 +31,7 @@ To be completed according to the technologies implemented in the project.
 ## Project Structure
 
 ```text
-Travel-Agency-Management-System/
-│
+Job-Search-Platform/
 ├── README.md
 ├── src/
 ├── database/
@@ -40,24 +40,24 @@ Travel-Agency-Management-System/
 └── tests/
 ```
 
-## Project Applications
+## Target Users
 
-- Travel agency management.
-- Tourism services.
-- Online booking organization.
-- Customer relationship management.
+- Job seekers.
+- Students and graduates.
+- Employers.
+- Recruiters and recruitment agencies.
+
+## Future Improvements
+
+- CV upload and management.
+- AI-powered job recommendations.
+- Automatic CV and job matching.
+- Application tracking dashboard.
+- Email notifications.
 
 ## Project Status
 
 Software development project.
-
-## Future Improvements
-
-- Online payment integration.
-- Interactive destination maps.
-- Flight and hotel booking integration.
-- User authentication and security.
-- Mobile application development.
 
 ## Author
 
