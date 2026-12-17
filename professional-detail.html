@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed Benali - Plombier - Mihna</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --secondary-color: #06b6d4;
+            --bg-color: #ffffff;
+            --bg-secondary: #f8fafc;
+            --text-color: #1f2937;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #111827;
+            --bg-secondary: #1f2937;
+            --text-color: #f9fafb;
+            --text-secondary: #d1d5db;
+            --border-color: #374151;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: all 0.3s;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            background: transparent;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        .content-section {
+            background: var(--bg-color);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Professional Header */
+        .professional-header {
+            display: flex;
+            gap: 30px;
+            align-items: start;
+            margin-bottom: 30px;
+        }
+
+        .professional-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            flex-shrink: 0;
+        }
+
+        .professional-info h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .verified {
+            color: var(--primary-color);
+            font-size: 24px;
+        }
+
+        .professional-service {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .professional-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .star {
+            color: #fbbf24;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        [data-theme="dark"] .badge-success {
+            background: #064e3b;
+            color: #6ee7b7;
+        }
+
+        [data-theme="dark"] .badge-info {
+            background: #1e3a8a;
+            color: #93c5fd;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-tag {
+            background: var(--bg-secondary);
+            color: var(--text-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Services & Pricing */
+        .services-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .service-name {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .service-price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Reviews */
+        .reviews-list {
+            display: grid;
+            gap: 25px;
+        }
+
+        .review-item {
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .review-header {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            flex-shrink: 0;
+        }
+
+        .review-info h4 {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .review-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .review-text {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: grid;
+            gap: 30px;
+            align-content: start;
+        }
+
+        .contact-card {
+            background: var(--bg-color);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+        }
+
+        .contact-title {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .price-display {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .price-amount {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .price-note {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-buttons {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn-large {
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            justify-content: center;
+        }
+
+        .message-form {
+            border-top: 1px solid var(--border-color);
+            padding-top: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-stats {
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-stats p {
+            margin-bottom: 5px;
+        }
+
+        /* Similar Professionals */
+        .similar-pros {
+            background: var(--bg-color);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .similar-pro-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: all 0.3s;
+        }
+
+        .similar-pro-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .similar-pro-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .similar-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            flex-shrink: 0;
+        }
+
+        .similar-info h4 {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 3px;
+        }
+
+        .similar-meta {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+        }
+
+        .similar-price {
+            font-size: 0.8rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .contact-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .professional-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .professional-avatar {
+                width: 120px;
+                height: 120px;
+                margin: 0 auto;
+            }
+
+            .professional-info h1 {
+                font-size: 2rem;
+                justify-content: center;
+            }
+
+            .professional-meta {
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .service-item {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .review-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .review-avatar {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">M</div>
+                <span class="logo-text">Mihna</span>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="index.html">Accueil</a>
+                <a href="professionals.html">Professionnels</a>
+                <a href="services.html">Services</a>
+                <a href="about.html">À propos</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </button>
+                <button class="btn btn-outline">
+                    <i class="fas fa-heart"></i>
+                    Sauvegarder
+                </button>
+                <button class="btn btn-outline">
+                    <i class="fas fa-share"></i>
+                    Partager
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Left Column -->
+        <div class="left-column">
+            <!-- Professional Header -->
+            <div class="content-section">
+                <div class="professional-header">
+                    <div class="professional-avatar"></div>
+                    <div class="professional-info">
+                        <h1>Ahmed Benali <i class="fas fa-check-circle verified"></i></h1>
+                        <div class="professional-service">Plombier Professionnel</div>
+                        <div class="professional-meta">
+                            <div class="meta-item">
+                                <div class="rating">
+                                    <i class="fas fa-star star"></i>
+                                    <span><strong>4.9</strong> (127 avis)</span>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Alger Centre, Algérie</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>15 ans d'expérience</span>
+                            </div>
+                        </div>
+                        <div class="badges">
+                            <span class="badge badge-success">Disponible aujourd'hui</span>
+                            <span class="badge badge-info">Répond en moins de 2h</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About -->
+            <div class="content-section">
+                <h2 class="section-title">À propos</h2>
+                <p>Plombier professionnel avec plus de 15 ans d'expérience dans le domaine. Je propose mes services pour tous types de travaux de plomberie : réparations d'urgence, installations sanitaires, détection de fuites, débouchage de canalisations. Disponible 24h/24 pour les urgences. Devis gratuit et tarifs compétitifs.</p>
+            </div>
+
+            <!-- Skills -->
+            <div class="content-section">
+                <h2 class="section-title">Compétences</h2>
+                <div class="skills-grid">
+                    <span class="skill-tag">Réparation d'urgence</span>
+                    <span class="skill-tag">Installation sanitaire</span>
+                    <span class="skill-tag">Détection de fuites</span>
+                    <span class="skill-tag">Débouchage</span>
+                    <span class="skill-tag">Chauffage</span>
+                    <span class="skill-tag">Climatisation</span>
+                </div>
+            </div>
+
+            <!-- Services & Pricing -->
+            <div class="content-section">
+                <h2 class="section-title">Services et tarifs</h2>
+                <div class="services-list">
+                    <div class="service-item">
+                        <span class="service-name">Réparation fuite</span>
+                        <span class="service-price">2000-3000 DA</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Installation WC</span>
+                        <span class="service-price">3500-5000 DA</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Débouchage canalisation</span>
+                        <span class="service-price">1500-2500 DA</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-name">Installation chauffe-eau</span>
+                        <span class="service-price">4000-6000 DA</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews -->
+            <div class="content-section">
+                <h2 class="section-title">Avis clients (127)</h2>
+                <div class="reviews-list">
+                    <div class="review-item">
+                        <div class="review-header">
+                            <div class="review-avatar"></div>
+                            <div class="review-info">
+                                <h4>Sarah Meziane</h4>
+                                <div class="review-meta">
+                                    <div class="rating">
+                                        <i class="fas fa-star star"></i>
+                                        <i class="fas fa-star star"></i>
+                                        <i class="fas fa-star star"></i>
+                                        <i class="fas fa-star star"></i>
+                                        <i class="fas fa-star star"></i>
+                                    </div>
+                                    <span>15 Nov 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">Excellent travail ! Ahmed est arrivé rapidement et a résolu le problème de fuite en moins d'une heure. Très professionnel et prix raisonnable.</p>
+                    </div>
+
+                    <div class="review-item">
+                        <div class="review-header">
+                            <div class="review-avatar"></div>
+                            <div class="review-info">
+                                <h4>Karim Boudali</h4>
+                                <div class="review-meta">
+                                    <div class="rating">
+                                        <i class="fas fa-star star"></i>
+                                        <i class="fas fa-star star"></i>
+                                        <i class="fas fa-star star"></i>
+                                        <i class="fas fa-star star"></i>
+                                        <i class="fas fa-star star"></i>
+                                    </div>
+                                    <span>10 Nov 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">Je recommande vivement ! Installation de mon nouveau chauffe-eau parfaitement réalisée. Travail propre et soigné.</p>
+                    </div>
+
+                    <div class="review-item">
+                        <div class="review-header">
+                            <div class="review-avatar"></div>
+                            <div class="review-info">
+                                <h4>Amina Cherif</h4>
+                                <div class="review-meta">
+                                    <div class="rating">
+                                        <i class="fas fa-star star"></i>
+                                        <i class="fas fa-star star"></i>
+                                        <i class="fas fa-star star"></i>
+                                        <i class="fas fa-star star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span>5 Nov 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">Bon plombier, ponctuel et efficace. Seul bémol : le prix un peu élevé mais la qualité est au rendez-vous.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-outline">Voir tous les avis</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column (Sidebar) -->
+        <div class="sidebar">
+            <!-- Contact Card -->
+            <div class="contact-card">
+                <h3 class="contact-title">Contacter Ahmed Benali</h3>
+                
+                <div class="price-display">
+                    <div class="price-amount">À partir de 2500 DA/h</div>
+                    <div class="price-note">Devis gratuit</div>
+                </div>
+
+                <div class="contact-buttons">
+                    <button class="btn btn-primary btn-large">
+                        <i class="fas fa-phone"></i>
+                        Appeler maintenant
+                    </button>
+                    <button class="btn btn-outline btn-large">
+                        <i class="fas fa-comment"></i>
+                        Envoyer un message
+                    </button>
+                    <button class="btn btn-outline btn-large">
+                        <i class="fas fa-calendar"></i>
+                        Prendre rendez-vous
+                    </button>
+                </div>
+
+                <div class="message-form">
+                    <div class="form-group">
+                        <label class="form-label">Envoyer un message</label>
+                        <textarea class="form-textarea" placeholder="Décrivez votre projet ou posez votre question..."></textarea>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;">Envoyer</button>
+                </div>
+
+                <div class="contact-stats">
+                    <p>Temps de réponse moyen : 2h</p>
+                    <p>Taux de réponse : 98%</p>
+                </div>
+            </div>
+
+            <!-- Similar Professionals -->
+            <div class="similar-pros">
+                <h3 class="section-title">Professionnels similaires</h3>
+                
+                <a href="professional-detail.html?id=2" class="similar-pro-item">
+                    <div class="similar-avatar"></div>
+                    <div class="similar-info">
+                        <h4>Youcef Hamidi</h4>
+                        <div class="similar-meta">Plombier • 4.8 ⭐</div>
+                        <div class="similar-price">2200 DA/h</div>
+                    </div>
+                </a>
+
+                <a href="professional-detail.html?id=3" class="similar-pro-item">
+                    <div class="similar-avatar"></div>
+                    <div class="similar-info">
+                        <h4>Rachid Benaissa</h4>
+                        <div class="similar-meta">Plombier • 4.7 ⭐</div>
+                        <div class="similar-price">2400 DA/h</div>
+                    </div>
+                </a>
+
+                <a href="professional-detail.html?id=4" class="similar-pro-item">
+                    <div class="similar-avatar"></div>
+                    <div class="similar-info">
+                        <h4>Omar Khelifi</h4>
+                        <div class="similar-meta">Plombier • 4.6 ⭐</div>
+                        <div class="similar-price">2300 DA/h</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Theme Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeIcon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+            }
+        });
+
+        // Contact buttons functionality
+        document.querySelectorAll('.contact-buttons .btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const action = this.textContent.trim();
+                if (action.includes('Appeler')) {
+                    alert('Numéro de téléphone : +213 555 123 456');
+                } else if (action.includes('message')) {
+                    document.querySelector('.form-textarea').focus();
+                } else if (action.includes('rendez-vous')) {
+                    alert('Redirection vers le calendrier de réservation...');
+                }
+            });
+        });
+
+        // Send message functionality
+        document.querySelector('.message-form .btn-primary').addEventListener('click', function() {
+            const message = document.querySelector('.form-textarea').value;
+            if (message.trim()) {
+                alert('Message envoyé avec succès ! Ahmed vous répondra dans les plus brefs délais.');
+                document.querySelector('.form-textarea').value = '';
+            } else {
+                alert('Veuillez saisir un message avant d\'envoyer.');
+            }
+        });
+    </script>
+</body>
+</html>
